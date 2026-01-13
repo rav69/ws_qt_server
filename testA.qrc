@@ -1,8 +1,0 @@
-<RCC>
-    <qresource prefix="/">
-        <file>main.qml</file>
-        <file>setDay.png</file>
-        <file>backspace.svg</file>
-        <file>backspace_fill.svg</file>
-    </qresource>
-</RCC>
