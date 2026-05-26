@@ -48,14 +48,18 @@ void WebSocketServer::onClientDisconnected()
 
 void WebSocketServer::sendMessage(const QString &message)
 {
-    if (m_clients.isEmpty()) {
-        qDebug() << "Нет подключенных клиентов для отправки:" << message;
-        return;
-    }
+    if (m_clients.isEmpty()) return;
 
-    qDebug() << "Отправляю сообщение:" << message;
+    const QJsonObject obj = {
+        {"type", message == "ALARM" || message == "NOTIFICATION" || message == "STOP"
+                     ? "controlAlarm"
+                     : "web_content"},
+        {"payload", message}
+    };
 
-    for (QWebSocket *client : m_clients) {
-        client->sendTextMessage(message);
+    const QString jsonMessage = QString::fromUtf8(QJsonDocument(obj).toJson(QJsonDocument::Compact));
+
+    for (QWebSocket *client : std::as_const(m_clients)) {
+        client->sendTextMessage(jsonMessage);
     }
 }

@@ -3,6 +3,9 @@
 #include <QObject>
 #include <QWebSocketServer>
 #include <QWebSocket>
+#include <QJsonObject>
+#include <QJsonDocument>
+
 
 class WebSocketServer : public QObject
 {
